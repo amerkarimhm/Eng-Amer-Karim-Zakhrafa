@@ -245,24 +245,18 @@ function rosette(cx,cy,r,n,rotDeg,stroke,sw,fill,fillOn){
   var d="";
   for(i=0;i<=n;i++){var p=pts[(i*step)%n];d+=(i?"L":"M")+p[0].toFixed(2)+" "+p[1].toFixed(2);}
   d+="Z";
-  var spokes="";
-  for(i=0;i<n;i++){
-    var a2=rot+2*Math.PI*i/n;
-    spokes+='<line x1="'+(cx+ir0(n)*0.55*Math.cos(a2)).toFixed(2)+'" y1="'+(cy+ir0(n)*0.55*Math.sin(a2)).toFixed(2)+'" x2="'+pts[i][0].toFixed(2)+'" y2="'+pts[i][1].toFixed(2)+'"/>';
-  }
   var ir=r*0.55, d2="";
   for(i=0;i<=n;i++){var b=rot+2*Math.PI*i/n;d2+=(i?"L":"M")+(cx+ir*Math.cos(b)).toFixed(2)+" "+" "+(cy+ir*Math.sin(b)).toFixed(2);}
   d2+="Z";
   var fillAttr=fillOn?fill:"none";
   return '<path d="'+d+'" fill="'+fillAttr+'" stroke="'+stroke+'" stroke-width="'+sw+'" stroke-linejoin="round"/>'+
          '<path d="'+d2+'" fill="none" stroke="'+stroke+'" stroke-width="'+(sw*0.8).toFixed(2)+'" stroke-linejoin="round"/>'+
-         '<g stroke="'+stroke+'" stroke-width="'+(sw*0.6).toFixed(2)+'" opacity="0.75">'+spokes+'</g>'+
-         '<circle cx="'+cx+'" cy="'+cy+'" r="'+(sw*1.4).toFixed(2)+'" fill="'+stroke+'"/>';
+         '';
 }
 function build(s){
   var cell=s.cell, r=cell*0.46, n=s.n, rot=s.rot;
-  var cols=Math.ceil(W/cell)+1, rows=Math.ceil(H/cell)+1;
-  var ox=cell/2, oy=cell/2;
+  var cols=Math.max(1,Math.floor((W-2*r)/cell)+1), rows=Math.max(1,Math.floor((H-2*r)/cell)+1);
+  var ox=(W-(cols-1)*cell)/2, oy=(H-(rows-1)*cell)/2;
   var parts=[];
   parts.push('<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="'+s.bg+'"/>');
   var lines="";
