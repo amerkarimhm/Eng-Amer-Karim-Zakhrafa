@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eng Amer Karim · AK125 — زخرفة / مولّد زخارف هندسية بـ SVG</title>
+<meta name="description" content="زخرفة: مولّد زخارف هندسية إسلامية بـ SVG — اختار عدد الأضلاع والحجم والسماكة والألوان، وشوف النمط لايف ونزّله ملف SVG. أداة من Eng Amer Karim · AK125.">
+<link rel="canonical" href="https://amerkarimhm.github.io/Eng-Amer-Karim-Zakhrafa/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Eng Amer Karim","identifier":"AK125","url":"https://eng-amer-karim.vercel.app/","jobTitle":"Engineer","sameAs":["https://github.com/amerkarimhm","https://www.youtube.com/@Elfolazy","https://www.instagram.com/amer_karim181","https://cv-amer.vercel.app/"]}
+</script>
+<style>
+:root{
+  --bg:#f8f6f1;--panel:#fffdf9;--ink:#1b1d23;--dim:#6b6f7a;--line:#e4ded2;
+  --teal:#1f6f8b;--teal2:#155a72;--sand:#efe9dd;--ok:#1f7a4d;--bad:#a8322d;--gold:#b4763a;--r:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Naskh Arabic","Tahoma",system-ui,sans-serif;line-height:1.85;font-size:16px;
+  background-image:radial-gradient(880px 420px at 90% -8%,rgba(31,111,139,.10),transparent 62%),radial-gradient(700px 360px at 2% 2%,rgba(180,118,58,.08),transparent 60%);}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:40;background:rgba(248,246,241,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(31,111,139,.14)}
+.badge{border:1px solid var(--line);background:#fff;border-radius:999px;padding:2px 10px;font-size:12px;letter-spacing:.06em;color:var(--dim);font-family:ui-monospace,monospace}
+nav.topnav{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap}
+nav.topnav a{padding:6px 10px;border-radius:10px;font-size:14px;color:var(--dim)}
+nav.topnav a:hover{background:#fff;color:var(--teal);text-decoration:none}
+button{font-family:inherit;font-size:15px;cursor:pointer}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 16px;transition:.15s}
+.btn:hover{border-color:#cbc4b6;transform:translateY(-1px)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.primary:hover{background:var(--teal2)}
+.btn.ghost{background:transparent}
+.hero{padding:30px 0 8px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.hero h1{font-size:34px;line-height:1.45;margin:0 0 10px}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p{margin:0 0 16px;color:#3b3f49}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;color:var(--dim)}
+.scene{position:relative;height:210px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden;box-shadow:0 10px 26px rgba(27,29,35,.06)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene .cap{position:absolute;bottom:8px;inset-inline-start:12px;font-size:12px;color:var(--dim)}
+.scene .cap b{color:var(--teal)}
+section{padding:26px 0 6px}
+h2{font-size:24px;margin:0 0 6px}
+.sub{color:var(--dim);margin:0 0 16px;font-size:15px}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:18px;box-shadow:0 6px 18px rgba(27,29,35,.05)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;color:var(--dim)}
+.filters button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.qcard{border:1px solid var(--line);background:#fff;border-radius:var(--r);padding:18px;box-shadow:0 8px 22px rgba(27,29,35,.06)}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.qtype{font-size:12px;color:var(--teal);border:1px solid rgba(31,111,139,.3);background:rgba(31,111,139,.07);border-radius:999px;padding:2px 10px}
+.qcount{font-size:13px;color:var(--dim)}
+.qtext{font-size:21px;line-height:2.1;margin:6px 0 16px}
+.blank{display:inline-block;min-width:110px;border-bottom:2px dashed var(--gold);text-align:center;color:var(--gold)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{text-align:center;border:1px solid var(--line);background:#fffdf8;border-radius:12px;padding:14px;font-size:19px;transition:.15s}
+.opt:hover:not(.done){border-color:var(--teal);background:#f6fbfd}
+.opt.ok{border-color:var(--ok);background:#eefaf2}
+.opt.no{border-color:var(--bad);background:#fdeeed}
+.fb{margin-top:14px;font-size:15px;min-height:26px;line-height:1.9}
+.fb.ok{color:var(--ok)}
+.fb.no{color:var(--bad)}
+.fb .rule{display:block;color:#3b3f49;margin-top:6px;font-size:14.5px;background:var(--sand);border-radius:10px;padding:10px 12px}
+.prog{height:8px;background:var(--sand);border-radius:999px;overflow:hidden;margin-top:14px}
+.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.score{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--dim)}
+.score b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:start;vertical-align:top}
+th{color:var(--dim);font-weight:600;font-size:13px}
+.w{color:var(--teal);font-weight:700}
+code{font-family:ui-monospace,monospace;font-size:13px;background:var(--sand);border-radius:6px;padding:1px 6px;direction:ltr;display:inline-block}
+details{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600}
+details p{color:#3b3f49;margin:8px 0 0}
+textarea{width:100%;min-height:150px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:14px;font-family:inherit;font-size:16px;line-height:1.9;background:#fffdf8;color:var(--ink)}
+textarea:focus{outline:2px solid rgba(31,111,139,.35);border-color:var(--teal)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.kpi{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;text-align:center}
+.kpi .n{font-size:24px;font-weight:700;direction:ltr;unicode-bidi:isolate}
+.kpi .l{font-size:12px;color:var(--dim)}
+td.empty{color:var(--dim);text-align:center;padding:22px 8px}
+input[type=text]{outline:none}
+input[type=text]:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(31,111,139,.14)}
+.panel{display:grid;grid-template-columns:280px 1fr;gap:18px;align-items:start}
+.ctrl{display:grid;gap:12px}
+.ctrl label{display:grid;gap:4px;font-size:14px;color:#3b3f49}
+.ctrl input[type=range]{width:100%}
+.ctrl .val{float:left;color:var(--dim);font-family:ui-monospace,monospace;font-size:12px}
+.cols{display:flex;gap:10px;flex-wrap:wrap}
+.cols label{flex:1;min-width:80px}
+input[type=color]{width:100%;height:34px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:2px}
+.preview{border:1px solid var(--line);border-radius:var(--r);background:#fffdf9;padding:10px;box-shadow:0 8px 22px rgba(27,29,35,.06)}
+.preview svg{display:block;width:100%;height:auto;border-radius:10px}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.preset{border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px;cursor:pointer;text-align:center;transition:.15s}
+.preset:hover{border-color:var(--teal);transform:translateY(-1px)}
+.preset svg{width:100%;height:88px;display:block}
+.preset span{font-size:13px;color:var(--dim)}
+@media(max-width:820px){.panel{grid-template-columns:1fr}.presets{grid-template-columns:1fr 1fr}}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 34px;color:var(--dim);font-size:14px}
+.frow{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;gap:14px;padding-top:18px}
+  .hero h1{font-size:26px}
+  .scene{height:170px}
+  .opts{grid-template-columns:1fr}
+  nav.topnav{width:100%;margin-inline-start:0;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+  nav.topnav a{white-space:nowrap}
+  h2{font-size:21px}
+  .qtext{font-size:19px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap topbar">
+    <span class="brand"><span class="dot"></span>Eng Amer Karim</span>
+    <span class="badge">AK125</span>
+    <nav class="topnav">
+      <a href="#mowallid">المولّد</a>
+      <a href="#presets">أنماط جاهزة</a>
+      <a href="#hesab">إزاي بيحسب</a>
+      <a href="#asela">أسئلة</a>
+    </nav>
+    <button class="btn ghost" id="sndBtn" type="button">الصوت: مقفول</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>زخرفة هندسية بـ <em>SVG</em>، تظبّطها بإيدك وتنزّلها</h1>
+      <p>المولّد بيرسم نجمة على دايرة بنقطة لكل ضلع، ويوصّل النقط ببعضها بخطوة ثابتة، وبعدين يكرّر الشكل في شبكة عشان يطلع نمط متصل. غيّر عدد الأضلاع والحجم والسماكة والألوان، وشوف النتيجة لايف، ونزّل الملف SVG أو انسخ الكود.</p>
+      <div class="chips">
+        <span class="chip">8 و10 و12 و16 ضلع</span>
+        <span class="chip">تعبئة اختيارية</span>
+        <span class="chip">تحميل SVG</span>
+      </div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 320 210" preserveAspectRatio="none" id="heroSvg"></svg>
+      <span class="cap">كل نقطة بتتوصل باللي بعدها، <b>والنمط بيتكرر</b></span>
+    </div>
+  </section>
+
+  <section id="mowallid">
+    <h2>المولّد</h2>
+    <p class="sub">غيّر أي إعداد، والرسم بيتحدث على طول.</p>
+    <div class="panel">
+      <div class="card ctrl">
+        <label>عدد الأضلاع <span class="val" id="vN">8</span>
+          <input type="range" id="n" min="6" max="16" step="2" value="8">
+        </label>
+        <label>حجم الخلية <span class="val" id="vCell">96</span>
+          <input type="range" id="cell" min="48" max="160" step="4" value="96">
+        </label>
+        <label>سماكة الخط <span class="val" id="vSW">1.6</span>
+          <input type="range" id="sw" min="0.6" max="5" step="0.2" value="1.6">
+        </label>
+        <label>دوران <span class="val" id="vRot">0°</span>
+          <input type="range" id="rot" min="0" max="45" step="1" value="0">
+        </label>
+        <div class="cols">
+          <label>لون الخط <input type="color" id="cStroke" value="#1f6f8b"></label>
+          <label>الخلفية <input type="color" id="cBg" value="#fffdf9"></label>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:14px">
+          <input type="checkbox" id="fillOn"> تعبئة الأشكال
+        </label>
+        <label>لون التعبئة <input type="color" id="cFill" value="#e7f0f3"></label>
+        <div class="row" style="margin-top:0">
+          <button class="btn primary" id="randBtn" type="button">نمط عشوائي</button>
+          <button class="btn" id="dlBtn" type="button">نزّل SVG</button>
+          <button class="btn ghost" id="copyBtn" type="button">انسخ الكود</button>
+        </div>
+      </div>
+      <div class="preview">
+        <svg id="mainSvg" viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+    </div>
+    <p class="sub" id="stats" style="margin-top:12px"></p>
+  </section>
+
+  <section id="presets">
+    <h2>أنماط جاهزة</h2>
+    <p class="sub">دوس على نمط، والإعدادات بتتظبط عليه.</p>
+    <div class="presets" id="presetBox"></div>
+  </section>
+
+  <section id="hesab">
+    <h2>إزاي بيحسب</h2>
+    <p class="sub">الحساب كله رياضة على دايرة، مفيش صور جاهزة.</p>
+    <div class="card">
+      <table>
+        <tr><th>الخطوة</th><th>القاعدة</th></tr>
+        <tr><td>النقط</td><td>عددها = عدد الأضلاع، وكل نقطة على دايرة نصف قطرها نص حجم الخلية، بزاوية 360 ÷ عدد الأضلاع.</td></tr>
+        <tr><td>التوصيل</td><td>كل نقطة بتتوصل بنقطة تانية بعيدة عنها بخطوة ثابتة (ربع عدد الأضلاع)، فالنجمة بتقفل على نفسها.</td></tr>
+        <tr><td>المضلع الداخلي</td><td>مضلع تاني بنفس الزوايا ونصف قطر أصغر (55%)، بيدّي عمق للشكل.</td></tr>
+        <tr><td>التكرار</td><td>الشكل بيتكرر في شبكة مربعة بمقاس الخلية، والخطوط بين المراكز بتوصل الأنماط ببعض.</td></tr>
+        <tr><td>الدوران</td><td>بيتضاف لكل الزوايا، فالنمط بيلف كله مرة واحدة.</td></tr>
+      </table>
+      <p class="sub" style="margin-top:12px">الملف اللي بيتنزّل SVG صافي: مسارات وخطوط بس، من غير صور، وينفع تفتحه في المتصفح أو أي برنامج تصميم.</p>
+    </div>
+  </section>
+
+  <section id="asela">
+    <h2>أسئلة</h2>
+    <details><summary>الملف اللي بينزل بيشتغل فين؟</summary><p>SVG ملف متجهات، بيفتح في أي متصفح، وينفع تحطه في Figma أو Illustrator أو Inkscape، ويكبر من غير ما يتبكسل.</p></details>
+    <details><summary>ليه عدد الأضلاع أرقام زوجية بس؟</summary><p>لأن الخطوة بتبقى ربع عدد الأضلاع، وده بيحتاج عدد يقبل القسمة على 2. الأرقام الزوجية بتدي نجوم متناظرة ومقفولة صح.</p></details>
+    <details><summary>ينفع أستخدم النمط في مطبوعاتي؟</summary><p>أيوه، النمط اللي بتعمله هنا ملكك. الملف بيتنزّل عندك ومفيش أي حاجة بتترفع لأي سيرفر.</p></details>
+    <details><summary>الزخرفة بتتولد عشوائي كل مرة؟</summary><p>«نمط عشوائي» بيغيّر الإعدادات عشوائيًا، لكن نفس الإعدادات بتدي نفس الرسم بالظبط في كل مرة.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap frow">
+    <span>Eng Amer Karim · AK125</span>
+    <span>
+      <a href="https://eng-amer-karim.vercel.app/">الموقع</a> ·
+      <a href="https://cv-amer.vercel.app/">السيرة</a> ·
+      <a href="https://github.com/amerkarimhm">GitHub</a>
+    </span>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var W=640,H=420;
+function rosette(cx,cy,r,n,rotDeg,stroke,sw,fill,fillOn){
+  var rot=rotDeg*Math.PI/180, pts=[], i;
+  for(i=0;i<n;i++){var a=rot+2*Math.PI*i/n;pts.push([cx+r*Math.cos(a),cy+r*Math.sin(a)]);}
+  var step=Math.max(1,Math.round(n/4));
+  var d="";
+  for(i=0;i<=n;i++){var p=pts[(i*step)%n];d+=(i?"L":"M")+p[0].toFixed(2)+" "+p[1].toFixed(2);}
+  d+="Z";
+  var ir=r*0.55, d2="";
+  for(i=0;i<=n;i++){var b=rot+2*Math.PI*i/n;d2+=(i?"L":"M")+(cx+ir*Math.cos(b)).toFixed(2)+" "+" "+(cy+ir*Math.sin(b)).toFixed(2);}
+  d2+="Z";
+  var fillAttr=fillOn?fill:"none";
+  return '<path d="'+d+'" fill="'+fillAttr+'" stroke="'+stroke+'" stroke-width="'+sw+'" stroke-linejoin="round"/>'+
+         '<path d="'+d2+'" fill="none" stroke="'+stroke+'" stroke-width="'+(sw*0.8).toFixed(2)+'" stroke-linejoin="round"/>'+
+         '<circle cx="'+cx+'" cy="'+cy+'" r="'+(sw*1.4).toFixed(2)+'" fill="'+stroke+'"/>';
+}
+function build(s){
+  var cell=s.cell, r=cell*0.46, n=s.n, rot=s.rot;
+  var cols=Math.ceil(W/cell)+1, rows=Math.ceil(H/cell)+1;
+  var ox=cell/2, oy=cell/2;
+  var parts=[];
+  parts.push('<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="'+s.bg+'"/>');
+  var lines="";
+  for(var c=0;c<cols;c++){
+    var x=ox+c*cell;
+    lines+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+H+'" stroke="'+s.stroke+'" stroke-width="'+(s.sw*0.5).toFixed(2)+'" opacity="0.45"/>';
+  }
+  for(var rr=0;rr<rows;rr++){
+    var y=oy+rr*cell;
+    lines+='<line x1="0" y1="'+y+'" x2="'+W+'" y2="'+y+'" stroke="'+s.stroke+'" stroke-width="'+(s.sw*0.5).toFixed(2)+'" opacity="0.45"/>';
+  }
+  parts.push(lines);
+  var count=0;
+  for(var ci=0;ci<cols;ci++){
+    for(var ri=0;ri<rows;ri++){
+      var cx=ox+ci*cell, cy=oy+ri*cell;
+      var useRot=rot+(((ci+ri)%2)?0:0);
+      parts.push(rosette(cx,cy,r,n,useRot,s.stroke,s.sw,s.fill,s.fillOn));
+      count++;
+    }
+  }
+  return {svg:parts.join(""),count:count,cols:cols,rows:rows};
+}
+var st={n:8,cell:96,sw:1.6,rot:0,stroke:"#1f6f8b",bg:"#fffdf9",fill:"#e7f0f3",fillOn:false};
+function readUI(){
+  st.n=+$("#n").value; st.cell=+$("#cell").value; st.sw=+$("#sw").value; st.rot=+$("#rot").value;
+  st.stroke=$("#cStroke").value; st.bg=$("#cBg").value; st.fill=$("#cFill").value; st.fillOn=$("#fillOn").checked;
+  $("#vN").textContent=st.n; $("#vCell").textContent=st.cell; $("#vSW").textContent=st.sw.toFixed(1); $("#vRot").textContent=st.rot+"°";
+}
+function render(){
+  readUI();
+  var out=build(st);
+  var svg=$("#mainSvg");
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  svg.innerHTML=out.svg;
+  $("#stats").textContent="عدد الأشكال: "+out.count+" — شبكة "+out.cols+" في "+out.rows+" — الخطوة "+(Math.round(st.n/4))+" نقطة من كل "+st.n+".";
+  return out;
+}
+function preset(o){
+  st=Object.assign({},st,o);
+  $("#n").value=st.n;$("#cell").value=st.cell;$("#sw").value=st.sw;$("#rot").value=st.rot;
+  $("#cStroke").value=st.stroke;$("#cBg").value=st.bg;$("#cFill").value=st.fill;$("#fillOn").checked=st.fillOn;
+  render();
+}
+["n","cell","sw","rot","cStroke","cBg","cFill","fillOn"].forEach(function(id){
+  var el=document.getElementById(id);
+  el.addEventListener("input",render);
+  el.addEventListener("change",render);
+});
+$("#randBtn").addEventListener("click",function(){
+  var n=[6,8,10,12,16][Math.floor(Math.random()*5)];
+  var cell=48+Math.round(Math.random()*7)*16;
+  preset({n:n,cell:cell,sw:+(0.8+Math.random()*2.6).toFixed(1),rot:Math.floor(Math.random()*46),
+    fillOn:Math.random()>0.5,
+    stroke:["#1f6f8b","#155a72","#b4763a","#2f5d50","#5b3a63"][Math.floor(Math.random()*5)],
+    fill:["#e7f0f3","#f6ece0","#e9f1ec","#efe7f2"][Math.floor(Math.random()*4)]});
+  beep(560);
+});
+$("#dlBtn").addEventListener("click",function(){
+  var out=render();
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+out.svg+"</svg>";
+  var blob=new Blob([svg],{type:"image/svg+xml;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="zakhrafa-"+st.n+"-"+st.cell+".svg";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  beep(700);
+});
+$("#copyBtn").addEventListener("click",function(){
+  var out=render();
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+out.svg+"</svg>";
+  var done=function(){var b=$("#copyBtn");b.textContent="اتنسخ";setTimeout(function(){b.textContent="انسخ الكود"},1400)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(svg).then(done,function(){fb(svg,done)})}else fb(svg,done);
+});
+function fb(t,cb){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(a);cb()}
+var PRESETS=[
+ {name:"نجمة ثمانية",o:{n:8,cell:96,sw:1.6,rot:0,stroke:"#1f6f8b",bg:"#fffdf9",fill:"#e7f0f3",fillOn:false}},
+ {name:"وردة اثنا عشرية",o:{n:12,cell:120,sw:1.2,rot:15,stroke:"#b4763a",bg:"#fdf8f1",fill:"#f6ece0",fillOn:true}},
+ {name:"شبكة معينية",o:{n:6,cell:64,sw:1.0,rot:30,stroke:"#2f5d50",bg:"#f7faf8",fill:"#e9f1ec",fillOn:true}},
+ {name:"نجمة ستة عشر",o:{n:16,cell:140,sw:1.8,rot:0,stroke:"#5b3a63",bg:"#faf7fb",fill:"#efe7f2",fillOn:false}},
+ {name:"كثيف",o:{n:10,cell:56,sw:0.8,rot:0,stroke:"#155a72",bg:"#fffdf9",fill:"#e7f0f3",fillOn:false}},
+ {name:"واسع",o:{n:8,cell:160,sw:2.6,rot:22,stroke:"#1f6f8b",bg:"#fdf8f1",fill:"#f6ece0",fillOn:true}}
+];
+(function(){
+  var box=$("#presetBox");
+  PRESETS.forEach(function(p){
+    var d=document.createElement("div");
+    d.className="preset";
+    var tmp=build(Object.assign({},st,p.o));
+    d.innerHTML='<svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice">'+tmp.svg.replace(/width="640"/g,'width="320"').replace(/height="420"/g,'height="160"')+'</svg><span>'+p.name+'</span>';
+    d.addEventListener("click",function(){preset(p.o);beep(620)});
+    box.appendChild(d);
+  });
+})();
+var sndOn=false,ac=null;
+function beep(f){
+  if(!sndOn)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    var o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=f;g.gain.value=0.05;
+    o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+0.09);}catch(e){}
+}
+$("#sndBtn").addEventListener("click",function(){sndOn=!sndOn;this.textContent=sndOn?"الصوت: شغال":"الصوت: مقفول";if(sndOn)beep(520)});
+(function hero(){
+  var n=12, r=74, cx=160, cy=105, step=3, d="", i, pts=[];
+  for(i=0;i<n;i++){var a=2*Math.PI*i/n;pts.push([cx+r*Math.cos(a),cy+r*Math.sin(a)]);}
+  for(i=0;i<=n;i++){var p=pts[(i*step)%n];d+=(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1);}
+  d+="Z";
+  var d2="";
+  for(i=0;i<=n;i++){var b=2*Math.PI*i/n;d2+=(i?"L":"M")+(cx+r*0.55*Math.cos(b)).toFixed(1)+" "+(cy+r*0.55*Math.sin(b)).toFixed(1);}
+  d2+="Z";
+  $("#heroSvg").innerHTML='<g><animateTransform attributeName="transform" type="rotate" from="0 160 105" to="360 160 105" dur="24s" repeatCount="indefinite"/>'+
+    '<path d="'+d+'" fill="none" stroke="#1f6f8b" stroke-width="1.6" stroke-linejoin="round"/>'+
+    '<path d="'+d2+'" fill="none" stroke="#1f6f8b" stroke-width="1.1" stroke-linejoin="round" opacity=".6"/>'+
+    '<circle cx="160" cy="105" r="3" fill="#b4763a"/></g>';
+})();
+window.__zakhrafa={
+  state:function(){return JSON.parse(JSON.stringify(st))},
+  render:render,
+  preset:function(o){preset(o);return st},
+  svg:function(){var o=build(st);return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">'+o.svg+"</svg>"},
+  count:function(){return build(st).count},
+  rosette:function(cx,cy,r,n,rot){return rosette(cx,cy,r,n,rot||0,"#000",1,"#fff",false)}
+};
+render();
+})();
+</script>
+</body>
+</html>
